@@ -1,0 +1,59 @@
+{
+  "skill_name": "codebase-module-design",
+  "evals": [
+    {
+      "id": 1,
+      "name": "agent-core-medium",
+      "prompt": "基于 /Users/z/pi-mono-java/modules/agent-core 的代码，给这个模块生成一份 AR 实现设计文档。请输出到当前工作目录的 outputs/agent-core.md（项目根目录是 /Users/z/pi-mono-java，不要往那里写文件——只读不写）。",
+      "expected_output": "docs/designs/agent-core.md exists with all 7 AR sections, 1.3 lists upstream/downstream module deps, 3.6 lists real classes (AgentLoop, Agent, ToolExecutionPipeline), section 5 each row has 说明 grounded in code, 5.7 命令注入 marked 不涉及 (agent-core has no ProcessBuilder).",
+      "files": [],
+      "assertions": [
+        {"text": "Output file outputs/agent-core.md exists in the run's working directory", "type": "file_exists"},
+        {"text": "Document contains all 7 AR sections (## 1. Story 背景 through ## 7. Story 讨论与决策记录)", "type": "content"},
+        {"text": "Section 1.3 关联需求 lists campusclaw-ai as an upstream dependency", "type": "content"},
+        {"text": "Section 3.6 代码设计 mentions the AgentLoop class by name", "type": "content"},
+        {"text": "Section 3.6 代码设计 mentions the Agent (facade) class by name", "type": "content"},
+        {"text": "Section 3.6 代码设计 mentions the ToolExecutionPipeline class by name", "type": "content"},
+        {"text": "Section 5 安全 Checklist has all 17 rows (5.1 through 5.17)", "type": "content"},
+        {"text": "Section 5 each row's 说明 column has non-trivial text (not just empty or '/')", "type": "content"},
+        {"text": "Section 5.7 命令注入 is marked 是 (or 涉及) with explanation referencing ProcessBuilder usage in ProxyConfig and/or ProcessAcpBackend — agent-core DOES have ProcessBuilder, so blindly marking 不涉及 is wrong", "type": "content"},
+        {"text": "Document does NOT contain bracketed unfilled placeholders like '[姓名]' '[功能点名称]' '[业务背景]' in main body sections", "type": "content"},
+        {"text": "Document is marked as code-derived (e.g. 'v1.0 (code-derived)' or similar marker in 文档信息 table or title)", "type": "content"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "cron-with-existing-design",
+      "prompt": "为 /Users/z/pi-mono-java/modules/cron 出一份基于代码的模块设计文档。请输出到当前工作目录的 outputs/cron.md（项目根目录是 /Users/z/pi-mono-java，只读不写）。",
+      "expected_output": "docs/designs/cron.md exists. Should leverage existing docs/cron-module-design.md content where possible. Lists CronEngine/CronService/CronJob classes. Persistence section reflects actual file/DB store. Security 5.7 may be marked 是 if cron executes agents.",
+      "files": [],
+      "assertions": [
+        {"text": "Output file outputs/cron.md exists in the run's working directory", "type": "file_exists"},
+        {"text": "Document contains all 7 AR sections", "type": "content"},
+        {"text": "Section 1.3 关联需求 lists campusclaw-agent-core as a dependency", "type": "content"},
+        {"text": "Section 3.6 代码设计 mentions CronEngine or CronService or CronJob class", "type": "content"},
+        {"text": "Section 3.5 数据库及持久化设计 describes the cron-store mechanism (file-based or JSONL) rather than blanket 不涉及", "type": "content"},
+        {"text": "Section 5 安全 Checklist has all 17 rows", "type": "content"},
+        {"text": "Document does NOT contain bracketed unfilled placeholders like '[姓名]' '[功能点名称]' in main sections", "type": "content"},
+        {"text": "Document is marked as code-derived", "type": "content"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tui-pure-frontend",
+      "prompt": "我想给 /Users/z/pi-mono-java/modules/tui 写一份模块设计文档，按 AR 模板来。请输出到当前工作目录的 outputs/tui.md（不要写入 /Users/z/pi-mono-java，只读不写）。",
+      "expected_output": "docs/designs/tui.md exists. Section 3.3 (GUI) is filled meaningfully since tui IS a UI module — should list core components. Section 3.5 persistence and 5.4 SQL injection both 不涉及 with reason. Section 1.3 shows no upstream campusclaw deps.",
+      "files": [],
+      "assertions": [
+        {"text": "Output file outputs/tui.md exists in the run's working directory", "type": "file_exists"},
+        {"text": "Document contains all 7 AR sections", "type": "content"},
+        {"text": "Section 3.3 GUI 前端设计 is filled with actual content (component class names like Text/Container/FuzzyMatcher/etc.), not just '不涉及'", "type": "content"},
+        {"text": "Section 3.5 数据库及持久化设计 is marked 不涉及 with reason (e.g. 'TUI 模块作为终端渲染 lib 不涉及持久化')", "type": "content"},
+        {"text": "Section 5.4 SQL 注入 is marked 不涉及 with reason (no DB access)", "type": "content"},
+        {"text": "Section 1.3 关联需求 reflects tui having NO upstream campusclaw module deps (it's a leaf module per architecture)", "type": "content"},
+        {"text": "Section 3.6 代码设计 lists at least 3 concrete class names from the tui module", "type": "content"},
+        {"text": "Document does NOT contain bracketed unfilled placeholders like '[姓名]' in main sections", "type": "content"}
+      ]
+    }
+  ]
+}
